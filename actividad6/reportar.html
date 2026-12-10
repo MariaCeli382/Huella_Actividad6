@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportar un caso | Huella</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="barra">
+      <a href="index.html" class="marca">Huella</a>
+      <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="reportar.html" aria-current="page">Reportar</a>
+      <a href="rescates.html">Rescates</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <h1>Reportar un caso</h1>
+    <p class="intro">Usa datos ficticios. Completa los campos obligatorios para validar el reporte en tu navegador.</p>
+    <form id="reporte" method="post">
+      <div class="formulario">
+        <fieldset class="panel">
+          <legend>Información del animal</legend>
+          <label>Especie
+            <select class="campo" name="especie" required>
+              <option value="">Selecciona una opción</option>
+              <option>Perro</option><option>Gato</option><option>Otro</option>
+            </select>
+          </label>
+          <label>Descripción y condición observada
+            <textarea class="campo" name="descripcion" minlength="10" maxlength="600" rows="4" required placeholder="Escribe al menos 10 caracteres"></textarea>
+          </label>
+          <label>Fecha en que fue visto
+            <input class="campo" type="date" name="fecha" required>
+          </label>
+          <label>Fotografía (opcional)
+            <input class="campo" type="file" name="foto" accept="image/png,image/jpeg,image/webp">
+          </label>
+        </fieldset>
+        <fieldset class="panel">
+          <legend>Ubicación y contacto</legend>
+          <label>Dirección o referencia
+            <input class="campo" name="ubicacion" minlength="5" maxlength="150" required>
+          </label>
+          <label>Ciudad o cantón
+            <input class="campo" name="ciudad" maxlength="80" required>
+          </label>
+          <label>Nombre de contacto
+            <input class="campo" name="nombre" minlength="2" maxlength="80" required>
+          </label>
+          <label>Teléfono de contacto
+            <input class="campo" type="tel" name="telefono" pattern="[+]?[0-9]{7,15}" title="Usa entre 7 y 15 dígitos sin espacios, con + opcional al inicio" required>
+          </label>
+          <label>Correo electrónico (opcional)
+            <input class="campo" type="email" name="correo" maxlength="254">
+          </label>
+        </fieldset>
+      </div>
+      <label class="confirmar"><input type="checkbox" name="autorizacion" required>Confirmo que revisé los datos de este ejemplo.</label>
+      <div class="acciones">
+        <button type="submit" class="btn btn--primario">Validar reporte</button>
+        <button type="reset" class="btn btn--peligro">Limpiar formulario</button>
+        <a class="btn btn--secundario" href="rescates.html">Ver rescates</a>
+      </div>
+      <p role="status" id="aviso"></p>
+    </form>
+  </main>
+  <footer>Huella · Rescate y adopción animal · Prototipo académico</footer>
+</body>
+</html>

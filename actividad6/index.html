@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de rescates | Huella</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="barra">
+      <a href="index.html" class="marca">Huella</a>
+      <nav aria-label="Navegación principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="reportar.html">Reportar</a>
+      <a href="rescates.html">Rescates</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <div class="titulo">
+      <h1>Panel de rescates</h1>
+      <a class="btn btn--primario" href="reportar.html">Reportar un caso</a>
+    </div>
+    <p class="intro">Resumen de los tres casos de ejemplo y su estado de atención.</p>
+    <section class="resumen" aria-label="Casos por estado">
+      <div class="tarjeta"><strong>1</strong><p>En evaluación</p></div>
+      <div class="tarjeta"><strong>1</strong><p>En hogar temporal</p></div>
+      <div class="tarjeta"><strong>1</strong><p>Disponible para adopción</p></div>
+    </section>
+    <div class="columnas">
+      <section class="panel">
+        <div class="linea"><h2>Casos recientes</h2><a href="rescates.html">Ver todos</a></div>
+        <div class="linea caso">
+          <div><b>Perro, cachorro</b><br><small>RES-003 · El Vecino, Cuenca</small></div>
+          <span class="etiqueta etiqueta--baja">Disponible para adopción</span>
+        </div>
+        <div class="linea caso">
+          <div><b>Gata, joven</b><br><small>RES-002 · Los Ceibos, Guayaquil</small></div>
+          <span class="etiqueta etiqueta--media">En hogar temporal</span>
+        </div>
+        <div class="linea caso">
+          <div><b>Perro, adulto</b><br><small>RES-001 · Centro, Quito</small></div>
+          <span class="etiqueta etiqueta--alta">En evaluación</span>
+        </div>
+      </section>
+      <aside>
+        <h2>Ante una emergencia</h2>
+        <p>Si hay peligro inmediato, contacta a los servicios de emergencia o a una organización local de rescate. Este formulario es de práctica.</p>
+      </aside>
+    </div>
+  </main>
+  <footer>Huella · Rescate y adopción animal · Prototipo académico</footer>
+</body>
+</html>

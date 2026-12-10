@@ -1,0 +1,9 @@
+HUELLA | ACTIVIDAD 6
+1. Extrae todo el ZIP en una carpeta nueva y conserva juntos los archivos.
+2. Abre actividad6/index.html en el navegador. Revisa las tres páginas con F12 y Ctrl + Mayús + M. Prueba 390, 768 y 1280 píxeles. En Rescates busca Cuenca. En Reportar usa datos ficticios. Guarda una captura de la vista adaptable.
+3. Si realizas cambios, edita los archivos de actividad6 antes de iniciar la publicación. Revisa el contenido y los dos commits de preparación incluidos en actividad6.bundle.
+4. Con Git para Windows instalado, haz doble clic en PUBLICAR_WINDOWS.cmd. También puedes abrir Git Bash donde está este archivo y ejecutar bash publicar6.sh
+5. Escribe tu nombre completo, tu correo de commits de GitHub y el resultado real de tu prueba. La descripción se registra en PRUEBAS.md. El nombre y correo quedan en el historial público.
+6. Guarda con Windows + Mayús + S la primera captura con git add, git commit y el historial. Pulsa Enter para publicar. Accede a GitHub como MariaCeli382 cuando lo solicite.
+7. Guarda la segunda captura con git push y el resultado. Si falla la conexión, vuelve a ejecutar desde la misma carpeta. El programa mantiene el commit local y omite su creación si ya existe. Si Git rechaza el envío por diferencias en el historial, conserva la captura del mensaje.
+8. Abre en incógnito https://github.com/MariaCeli382/Huella_GitHub/tree/feature/responsive-layout/actividad6 y comprueba los archivos. Incluye las capturas en el informe y expórtalo a PDF para Moodle.

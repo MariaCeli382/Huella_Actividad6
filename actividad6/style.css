@@ -1,0 +1,122 @@
+/* 1. Variables semánticas y modelo de cajas */
+:root {
+  --primario: #155649;
+  --secundario: #344660;
+  --exito: #21613d;
+  --error: #932c37;
+  --advertencia: #754900;
+  --tinta: #202e30;
+  --muted: #465b56;
+  --fondo: #f3f5ef;
+  --papel: #fff;
+  --borde: #788781;
+  --foco: #1759a3;
+  --radio: .85rem;
+  --sombra: 0 4px 15px rgb(28 51 42 / 8%);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); line-height: 1.55; }
+main, .barra { width: min(70rem, 92%); margin-inline: auto; }
+header { background: var(--primario); color: white; }
+.barra { display: flex; align-items: center; justify-content: space-between; padding-block: .95rem; gap: 1rem; }
+.marca { font: bold 1.65rem Georgia, serif; }
+main { padding-block: 1.5rem 3rem; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.18; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); margin: .25rem 0; }
+h2 { font-size: 1.65rem; margin: 0 0 1rem; }
+h3 { font-size: 1.6rem; margin: .6rem 0 .3rem; }
+.intro { color: var(--muted); margin: .5rem 0 1.6rem; }
+.panel, .tarjeta { background: var(--papel); border-radius: var(--radio); box-shadow: var(--sombra); border: 1px solid #d2dbd3; }
+.panel { padding: 1.35rem; margin-bottom: 1.6rem; }
+.campos, .rejilla { display: grid; gap: 1rem; }
+.campos { grid-template-columns: 2fr 1fr 1fr; }
+label { font-size: .92rem; font-weight: 650; display: grid; gap: .3rem; }
+/* 2. Controles y acciones compartidas */
+.campo { width: 100%; min-height: 2.8rem; border: 1px solid var(--borde); border-radius: .45rem; padding: .6rem .8rem; background: white; color: var(--tinta); font: inherit; }
+:is(input, select).campo:focus { border-color: var(--foco); box-shadow: 0 0 0 2px #d8e9fa; }
+:where(a, button, input, select):focus { outline: 3px solid var(--foco); outline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.8rem; padding: .55rem 1rem; border: 1px solid transparent; border-radius: .45rem; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
+.btn--primario { background: var(--primario); color: white; }
+.btn--secundario { background: white; color: var(--secundario); border-color: currentColor; }
+.btn--peligro { background: var(--error); color: white; }
+.btn:hover { filter: brightness(.9); }
+.btn:focus { outline: 3px solid var(--foco); outline-offset: 3px; }
+/* 3. Fichas y niveles de urgencia */
+.rejilla { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.tarjeta { padding: 1.15rem; overflow-wrap: anywhere; }
+.tarjeta > p { color: var(--muted); margin: 0; }
+.etiqueta { display: inline-block; font-weight: 700; font-size: .84rem; padding: .15rem .65rem; border-radius: 2rem; }
+.etiqueta--alta { color: var(--error); background: #fbe6e7; }
+.etiqueta--media { color: var(--advertencia); background: #fff0c9; }
+.etiqueta--baja { color: var(--exito); background: #def0e3; }
+#aviso:not(:empty) { margin-top: .8rem; font-weight: 600; }
+.salto { position: absolute; top: -8rem; background: white; padding: .6rem; }
+.salto:focus { top: .4rem; }
+a { color: var(--primario); font-weight: 650; }
+.marca { color: white; text-decoration: none; }
+nav, .titulo, .linea { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.titulo, .linea { justify-content: space-between; }
+nav a { color: white; padding: .6rem .9rem; text-decoration: none; border-radius: .5rem; }
+nav a:hover, nav [aria-current] { background: #ffffff26; text-decoration: underline; text-underline-offset: .35em; }
+header a:focus { outline-color: #ffdc81; }
+h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+h2, h3, legend { color: var(--primario); }
+h3 { font-size: 1.3rem; }
+.resumen, .columnas, .filtros { display: grid; gap: 1rem; }
+.resumen { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 1.5rem; }
+.resumen strong { font: bold 2.5rem Georgia,serif; color: var(--primario); }
+.resumen .tarjeta { border-top: .28rem solid var(--primario); }
+.resumen .tarjeta:nth-child(2) { border-color: #c78928; }
+.resumen .tarjeta:last-child { border-color: #60908a; }
+.columnas { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+aside { background: #fbeecf; padding: 1.35rem; border-radius: var(--radio); align-self: start; }
+aside h2 { color: var(--advertencia); }
+aside p, .linea h2 { margin: 0; }
+.caso { padding-block: .8rem; border-bottom: 1px solid #dde5de; }
+.caso:last-child { border: 0; }
+small, footer { color: var(--muted); }
+footer { width: min(70rem,92%); margin: auto; border-top: 1px solid #bbc9c4; padding-block: 1rem; }
+fieldset, label, .campo, .panel { min-width: 0; }
+fieldset { margin: 0; }
+legend { font: bold 1.45rem Georgia,serif; padding: 0 .4rem; }
+.formulario { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.formulario > .panel { margin: 0; }
+.formulario label { margin-block: .55rem; }
+textarea { resize: vertical; }
+textarea:focus { outline: 3px solid var(--foco); outline-offset: 3px; }
+.confirmar { display: flex; align-items: start; gap: .55rem; }
+.confirmar input { width: 1.15rem; height: 1.15rem; flex: none; }
+.filtros { grid-template-columns: 2fr 1fr auto; align-items: end; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; color: var(--muted); padding-bottom: .8rem; }
+td, th { border-bottom: 1px solid #d9e1db; padding: .9rem .5rem; }
+thead { background: #eef4ed; }
+dt { font-weight: 700; }
+dd { margin: .2rem 0 1rem; }
+[hidden] { display: none !important; }
+#aviso:not(:empty) { padding: 1rem; background: #def0e3; margin-block: 1rem; }
+/* Tabletas: el listado conserva su estructura y el aviso pasa debajo. */
+@media (max-width: 60rem) {
+  .columnas { grid-template-columns: 1fr; }
+  .resumen .tarjeta { padding: .8rem; }
+  .panel { padding: 1rem; }
+  td, th { padding: .6rem .25rem; }
+}
+/* Pantallas estrechas: celdas con etiquetas visibles y formulario vertical. */
+@media (max-width: 44rem) {
+  .barra { flex-direction: column; gap: .4rem; padding-block: .6rem; }
+  nav { gap: .15rem; }
+  nav a { padding: .6rem .45rem; font-size: .9rem; }
+  .formulario, .resumen, .filtros { grid-template-columns: 1fr; }
+  .resumen { gap: .55rem; }
+  .resumen .tarjeta { display: flex; align-items: center; gap: 1rem; border-top: 0; border-left: .28rem solid var(--primario); }
+  .resumen strong { font-size: 1.75rem; }
+  .acciones .btn, .titulo .btn { width: 100%; }
+  table, tbody, tr, caption { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { border-top: 2px solid #c4d2ce; padding-block: .75rem; }
+  tbody :is(td,th) { display: grid; grid-template-columns: 5.4rem 1fr; gap: .25rem; border: 0; padding: .25rem 0; justify-items: start; }
+  tbody :is(td,th)::before { content: attr(data-titulo); color: var(--muted); font-weight: 600; }
+}

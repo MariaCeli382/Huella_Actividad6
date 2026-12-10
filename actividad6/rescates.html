@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rescates registrados | Huella</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="barra">
+      <a href="index.html" class="marca">Huella</a>
+      <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="reportar.html">Reportar</a>
+      <a href="rescates.html" aria-current="page">Rescates</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <div class="titulo">
+      <h1>Rescates registrados</h1>
+      <a class="btn btn--primario" href="reportar.html">Reportar un caso</a>
+    </div>
+    <p class="intro">Busca por código, animal o ubicación y consulta el estado de cada caso de ejemplo.</p>
+    <form id="filtros" class="panel filtros">
+      <label>Buscar
+        <input type="search" class="campo" name="texto" placeholder="Ej. Cuenca">
+      </label>
+      <label>Estado
+        <select name="estado" class="campo">
+          <option value="">Todos los estados</option>
+          <option>En evaluación</option><option>En hogar temporal</option><option>Disponible para adopción</option>
+        </select>
+      </label>
+      <button type="reset" class="btn btn--secundario">Limpiar filtros</button>
+    </form>
+    <div class="panel">
+      <table>
+        <caption><span id="total" role="status">3 casos encontrados</span></caption>
+        <thead>
+          <tr>
+            <th scope="col">Código</th><th scope="col">Fecha</th><th scope="col">Animal</th>
+            <th scope="col">Ubicación</th><th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-titulo="Código">RES-003</th>
+            <td data-titulo="Fecha"><time datetime="2026-10-28">28 oct. 2026</time></td>
+            <td data-titulo="Animal">Perro, cachorro</td>
+            <td data-titulo="Ubicación">El Vecino, Cuenca</td>
+            <td data-titulo="Estado"><span class="etiqueta etiqueta--baja">Disponible para adopción</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-titulo="Código">RES-002</th>
+            <td data-titulo="Fecha"><time datetime="2026-10-25">25 oct. 2026</time></td>
+            <td data-titulo="Animal">Gata, joven</td>
+            <td data-titulo="Ubicación">Los Ceibos, Guayaquil</td>
+            <td data-titulo="Estado"><span class="etiqueta etiqueta--media">En hogar temporal</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-titulo="Código">RES-001</th>
+            <td data-titulo="Fecha"><time datetime="2026-10-22">22 oct. 2026</time></td>
+            <td data-titulo="Animal">Perro, adulto</td>
+            <td data-titulo="Ubicación">Centro, Quito</td>
+            <td data-titulo="Estado"><span class="etiqueta etiqueta--alta">En evaluación</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="panel">
+      <summary>¿Qué significa cada estado?</summary>
+      <dl>
+        <dt>En evaluación</dt><dd>El reporte requiere valoración o coordinación.</dd>
+        <dt>En hogar temporal</dt><dd>El animal está bajo cuidado provisional.</dd>
+        <dt>Disponible para adopción</dt><dd>Puede iniciar el proceso de adopción responsable.</dd>
+      </dl>
+    </details>
+  </main>
+  <footer>Huella · Rescate y adopción animal · Prototipo académico</footer>
+</body>
+</html>
